@@ -1,0 +1,19 @@
+local gh = require('config.pack').gh
+
+vim.pack.add {
+  gh 'nvim-lua/plenary.nvim',
+  gh 'sindrets/diffview.nvim',
+}
+
+require('diffview').setup {
+  hooks = {
+    diff_buf_read = function()
+      vim.opt_local.wrap = false
+      vim.opt_local.list = false
+    end,
+  },
+}
+
+vim.keymap.set('n', '<leader>gd', '<cmd>DiffviewOpen<CR>', { desc = 'Diffview: uncommitted changes' })
+vim.keymap.set('n', '<leader>gh', '<cmd>DiffviewFileHistory %<CR>', { desc = 'Diffview: current file history' })
+vim.keymap.set('n', '<leader>gq', '<cmd>DiffviewClose<CR>', { desc = 'Diffview: close' })
