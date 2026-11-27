@@ -17,3 +17,4 @@ require('diffview').setup {
 vim.keymap.set('n', '<leader>gd', '<cmd>DiffviewOpen<CR>', { desc = 'Diffview: uncommitted changes' })
 vim.keymap.set('n', '<leader>gh', '<cmd>DiffviewFileHistory %<CR>', { desc = 'Diffview: current file history' })
 vim.keymap.set('n', '<leader>gq', '<cmd>DiffviewClose<CR>', { desc = 'Diffview: close' })
+vim.keymap.set('n', '<leader>gt', '<cmd>DiffviewToggleFiles<CR>', { desc = 'Diffview: toggle panel' })
