@@ -1,0 +1,6 @@
+[hotkey]
+enabled = false
+
+[output]
+mode = "type"
+auto_submit = false
