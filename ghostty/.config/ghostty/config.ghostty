@@ -3,7 +3,7 @@ theme = Synthwave
 font-family = JetBrainsMono Nerd Font Mono
 font-size = 13
 
-background-opacity = 0.80
+background-opacity = 0.95
 background-blur = false
 
 gtk-titlebar = false
