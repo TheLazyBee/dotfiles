@@ -131,6 +131,72 @@ vim.pack.add {
 
 require('astrotheme').setup {
   palette = 'astrodark', -- 'astrodark' | 'astrolight' | 'astromars'
+  palettes = {
+    astrodark = {
+      ui = {
+        base = '#0D0B11',
+        inactive_base = '#131316',
+        float = '#19191E',
+        tool = '#151518',
+        current_line = '#19191E',
+      },
+    },
+  },
+  highlights = {
+    astrodark = {
+      modify_hl_groups = function(groups)
+        local keywords = '#F54764'
+        local functions = '#F4EB8A'
+        local named_types = '#00FBFF'
+        local primitives = '#69DDF4'
+        local classes = '#9C94E8'
+        local parameters = '#49C982'
+
+        -- Replace links as well as direct highlights so the selected colors win.
+        local function set_foreground(color, names)
+          for _, name in ipairs(names) do
+            groups[name] = { fg = color }
+          end
+        end
+
+        set_foreground(keywords, {
+          'Keyword', 'Statement', 'Conditional', 'Repeat', 'Label', 'Exception',
+          'Include', 'Define', 'PreProc', 'PreCondit', 'StorageClass', 'Structure', 'Typedef',
+          '@keyword', '@keyword.debug', '@variable.builtin',
+        })
+        set_foreground(functions, { 'Function', '@function.builtin', '@function.macro' })
+        set_foreground(classes, { '@lsp.type.class' })
+        set_foreground(parameters, { '@parameter', '@variable.parameter' })
+        set_foreground('#DCC198', { '@property' })
+        set_foreground('#B366FF', { 'Identifier' })
+
+        -- TypeScript's semantic tokens mark const bindings as readonly variables.
+        for _, filetype in ipairs { 'javascript', 'javascriptreact', 'typescript', 'typescriptreact' } do
+          groups['@lsp.typemod.variable.readonly.' .. filetype] = '@variable'
+        end
+        set_foreground('#FFB7CF', { 'String', 'Character' })
+        set_foreground('#D98C62', { 'Number', 'Float', 'Boolean', 'Constant' })
+        set_foreground('#FFFFFF', { 'Operator', '@keyword.operator' })
+        set_foreground('#FF626A', { '@tag.builtin' })
+        set_foreground('#F784E6', { '@tag.component' })
+
+        groups.Comment = { fg = '#8A8793', italic = true }
+        groups['@variable.import'] = { fg = '#68AFFF', italic = false, bold = false }
+        groups['@function.declaration'] = { fg = functions, bold = true }
+        groups['@type.class.declaration'] = { fg = classes, bold = true }
+        groups.Type = { fg = named_types, italic = true }
+        groups['@type.builtin'] = { fg = named_types }
+        groups['@interface'] = 'Type'
+        groups['@lsp.type.type'] = 'Type'
+        groups['@type.builtin.typescript'] = { fg = primitives, italic = true }
+        groups['@type.builtin.tsx'] = '@type.builtin.typescript'
+        groups['@type.named.declaration'] = { fg = named_types, bold = true, italic = true }
+        groups['@tag.attribute.jsx'] = { fg = '#5B9FFF', italic = true }
+        groups['@markup.jsx.text'] = { fg = '#FFFFFF' }
+        groups['@string.jsx.class'] = { fg = '#6A3911' }
+      end,
+    },
+  },
   style = {
     transparent = false,
     italic_comments = true,
