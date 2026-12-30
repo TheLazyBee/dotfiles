@@ -8,6 +8,21 @@ vim.pack.add {
 }
 
 require('neo-tree').setup {
+  default_component_configs = {
+    git_status = {
+      symbols = {
+        untracked = 'U',
+        modified = 'M',
+        added = 'A',
+        deleted = 'D',
+        renamed = 'R',
+        ignored = 'I',
+        conflict = '!',
+        unstaged = '',
+        staged = 'S',
+      },
+    },
+  },
   filesystem = {
     filtered_items = {
       hide_dotfiles = false,

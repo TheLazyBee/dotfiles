@@ -180,6 +180,8 @@ require('astrotheme').setup {
         set_foreground('#FF626A', { '@tag.builtin' })
         set_foreground('#F784E6', { '@tag.component' })
 
+        groups.NeoTreeGitUntracked = { fg = '#87C05F' }
+
         groups.Comment = { fg = '#8A8793', italic = true }
         groups['@variable.import'] = { fg = '#68AFFF', italic = false, bold = false }
         groups['@function.declaration'] = { fg = functions, bold = true }
