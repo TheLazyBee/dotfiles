@@ -146,7 +146,7 @@ require('astrotheme').setup {
     astrodark = {
       modify_hl_groups = function(groups)
         local keywords = '#F54764'
-        local functions = '#F4EB8A'
+        local functions = '#9900FF'
         local named_types = '#00FBFF'
         local primitives = '#69DDF4'
         local classes = '#9C94E8'
@@ -167,14 +167,14 @@ require('astrotheme').setup {
         set_foreground(functions, { 'Function', '@function.builtin', '@function.macro' })
         set_foreground(classes, { '@lsp.type.class' })
         set_foreground(parameters, { '@parameter', '@variable.parameter' })
-        set_foreground('#DCC198', { '@property' })
-        set_foreground('#B366FF', { 'Identifier' })
+        set_foreground('#0D3BF2', { '@property' })
+        set_foreground('#FFDD57', { 'Identifier' })
 
         -- TypeScript's semantic tokens mark const bindings as readonly variables.
         for _, filetype in ipairs { 'javascript', 'javascriptreact', 'typescript', 'typescriptreact' } do
           groups['@lsp.typemod.variable.readonly.' .. filetype] = '@variable'
         end
-        set_foreground('#FFB7CF', { 'String', 'Character' })
+        set_foreground('#00FF2A', { 'String', 'Character' })
         set_foreground('#D98C62', { 'Number', 'Float', 'Boolean', 'Constant' })
         set_foreground('#FFFFFF', { 'Operator', '@keyword.operator' })
         set_foreground('#FF626A', { '@tag.builtin' })
