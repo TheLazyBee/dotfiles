@@ -1,6 +1,19 @@
 [flavor]
-dark  = "claude-inspired"
-light = "claude-inspired"
+dark  = "catppuccin-macchiato"
+light = "catppuccin-macchiato"
+
+[app]
+overall = { fg = "#CAD3F5", bg = "#15121C" }
+
+[mgr]
+cwd = { fg = "#BDB2FA" }
+border_symbol = "│"
+border_style = { fg = "#514663" }
+
+[indicator]
+current = { fg = "#171322", bg = "#BDB2FA", bold = true }
+parent = { fg = "#BDB2FA", bg = "#2D263D" }
+preview = { fg = "#CAD3F5", underline = true }
 
 [git]
 unknown_sign   = " "
