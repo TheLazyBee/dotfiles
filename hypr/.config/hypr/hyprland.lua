@@ -281,8 +281,7 @@ hl.bind(mainMod .. " + N", hl.dsp.exec_cmd(notion))
 hl.bind(mainMod .. " + M", hl.dsp.exec_cmd(music))
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(launcher))
 hl.bind(secondMod .. " + R", hl.dsp.exec_cmd(runner))
-hl.bind(mainMod .. " + V", hl.dsp.exec_cmd("voxtype record start"))
-hl.bind(mainMod .. " + V", hl.dsp.exec_cmd("voxtype record stop"), { release = true })
+hl.bind(mainMod .. " + V", hl.dsp.exec_cmd("voxtype record toggle"))
 
 hl.bind(mainMod .. " + Q", hl.dsp.window.close())
 
