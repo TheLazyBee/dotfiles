@@ -180,6 +180,10 @@ require('astrotheme').setup {
         set_foreground('#FF626A', { '@tag.builtin' })
         set_foreground('#F784E6', { '@tag.component' })
 
+        groups.Search = { fg = '#16121C', bg = '#A9D7FF', bold = true }
+        groups.IncSearch = { fg = '#16121C', bg = '#FFCA64', bold = true }
+        groups.CurSearch = { fg = '#16121C', bg = '#FFCA64', bold = true }
+
         groups.NeoTreeGitUntracked = { fg = '#87C05F' }
 
         groups.Comment = { fg = '#8A8793', italic = true }
