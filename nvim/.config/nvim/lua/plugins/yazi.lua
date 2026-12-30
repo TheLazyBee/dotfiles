@@ -6,7 +6,7 @@ vim.pack.add {
 }
 
 require('yazi').setup {
-  open_for_directories = true,
+  open_for_directories = false,
 }
 
 vim.keymap.set('n', '<leader>e', '<cmd>Yazi<CR>', { desc = '[Y]azi at current file' })
